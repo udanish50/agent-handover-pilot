@@ -1,0 +1,9 @@
+model,edit,view,original_correct,lost,gained,original_pass,view_pass,lost_contexts,gained_contexts
+qwen,plan,plan_current,560,0,0,70,70,0,0
+qwen,plan,summary_old,560,133,0,70,0,70,0
+qwen,summary,summary_current,559,0,1,69,70,0,1
+qwen,summary,plan_old,559,174,0,69,0,69,0
+gemma,plan,plan_current,494,81,8,33,0,33,0
+gemma,plan,summary_old,494,110,24,33,0,33,0
+gemma,summary,summary_current,473,83,15,26,0,26,0
+gemma,summary,plan_old,473,116,9,26,0,26,0

@@ -1,0 +1,10 @@
+Rule any
+First read | patterns | no cost | one extra | two extra
+1 | 4000 | 3772 | 216 | 12
+2 | 6000 | 4086 | 1584 | 330
+Strict loss: 2142 of which 1044 have four distinct reads
+Rule all
+First read | patterns | no cost | one extra | two extra
+1 | 4000 | 4000 | 0 | 0
+2 | 6000 | 6000 | 0 | 0
+Strict loss: 0 of which 0 have four distinct reads

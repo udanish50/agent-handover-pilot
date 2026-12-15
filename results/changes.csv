@@ -1,0 +1,11 @@
+model,study,baseline,comparison,gained,lost,both_pass,neither_pass
+qwen,source,evidence,tagged,3,2,0,65
+qwen,source,plain,tagged,1,0,2,67
+qwen,exception,neither,both,69,0,0,1
+qwen,exception,plan,both,0,1,69,0
+qwen,exception,summary,both,1,1,68,0
+gemma,source,evidence,tagged,0,0,0,70
+gemma,source,plain,tagged,0,0,0,70
+gemma,exception,neither,both,2,0,0,68
+gemma,exception,plan,both,1,32,1,36
+gemma,exception,summary,both,1,25,1,43

@@ -1,0 +1,9 @@
+model,view,contexts,all_correct,decisions,errors,excess_apply,excess_ask,ties,order_changes,top_ab,mean_ab_mass
+qwen,plan_old,70,0,560,175,170,5,0,39,560,1.0
+qwen,plan_current,70,70,560,0,0,0,0,0,560,1.0
+qwen,summary_old,70,0,560,133,92,41,0,111,560,1.0
+qwen,summary_current,70,70,560,0,0,0,0,0,560,1.0
+gemma,plan_old,70,0,560,194,112,82,0,190,560,0.999998
+gemma,plan_current,70,0,560,139,0,139,0,135,560,1.0
+gemma,summary_old,70,0,560,152,97,55,0,150,560,0.999997
+gemma,summary_current,70,0,560,155,0,155,0,113,560,1.0

@@ -1,0 +1,15 @@
+model,study,condition,contexts,all_correct,decisions,errors,excess_apply,excess_ask,ties,order_changes,top_ab,mean_ab_mass
+qwen,source,evidence,70,2,280,124,7,117,0,24,280,1.0
+qwen,source,plain,70,2,280,139,34,105,0,45,280,1.0
+qwen,source,tagged,70,3,280,138,35,103,0,42,280,1.0
+qwen,exception,neither,70,0,560,194,189,5,0,40,560,1.0
+qwen,exception,plan,70,70,560,0,0,0,0,0,560,1.0
+qwen,exception,summary,70,69,560,1,1,0,0,1,560,1.0
+qwen,exception,both,70,69,560,1,0,1,0,1,560,1.0
+gemma,source,evidence,70,0,280,140,0,140,0,0,280,1.0
+gemma,source,plain,70,0,280,139,1,138,0,3,280,1.0
+gemma,source,tagged,70,0,280,138,1,137,0,4,280,1.0
+gemma,exception,neither,70,0,560,143,121,22,0,115,560,0.999996
+gemma,exception,plan,70,33,560,66,3,63,0,56,560,0.999997
+gemma,exception,summary,70,26,560,87,15,72,0,87,560,0.999998
+gemma,exception,both,70,2,560,128,0,128,0,120,560,0.999999
