@@ -33,7 +33,10 @@ def main():
     ap.add_argument('--out', type=Path, default=Path('rerun'))
     ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--reverse', action='store_true', help='Process batches in reverse order')
+    ap.add_argument('--views', action='store_true', help='Run the exploratory single-note extension')
     args = ap.parse_args()
+    if args.views:
+        args.out = args.out / 'views'
     assert args.batch > 0 and torch.cuda.is_bf16_supported()
     args.out.mkdir(parents=True, exist_ok=True)
     seed = 20261215
@@ -45,11 +48,12 @@ def main():
     assert all(len(t) == 1 for t in letters)
     a, b = (t[0] for t in letters)
     rows = []
-    for item in cases():
+    from views import one_note
+    for item in (one_note() if args.views else cases()):
         ids, digest = encode(tokenizer, item.pop('prompt'))
         item.update(prompt_sha256=digest, length=len(ids))
         rows.append((item, ids))
-    assert len(rows) == len({key(i) for i, _ in rows}) == 3080
+    assert len(rows) == len({key(i) for i, _ in rows}) == (2240 if args.views else 3080)
     rows.sort(key=lambda pair: (len(pair[1]), key(pair[0])))
     model = MODEL[args.model].from_pretrained(folder, torch_dtype=torch.bfloat16,
                     attn_implementation='sdpa', local_files_only=True, device_map={'': 0}).eval()
