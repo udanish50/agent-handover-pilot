@@ -1,0 +1,6 @@
+H2 sample size projection. NumPy 2.3.5
+Complete participants: 216 Cases: 24 Simulations per setting: 10000
+Mean absolute gain 0.00, detection rate 0.0154, Monte Carlo SE 0.0012
+Mean absolute gain 0.06, detection rate 0.8749, Monte Carlo SE 0.0033
+Mean absolute gain 0.10, detection rate 0.9995, Monte Carlo SE 0.0002
+Mean absolute gain 0.05, detection rate 0.7167, Monte Carlo SE 0.0045

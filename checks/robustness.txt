@@ -1,0 +1,7 @@
+paired time saving d=0.00 detected=0.0086
+paired time saving d=0.20 detected=0.6996
+paired time saving d=0.25 detected=0.8964
+paired time saving d=0.30 detected=0.9766
+rho=0.02 delta=0.00 paired=0.9090 both=0.9043
+rho=0.05 delta=0.00 paired=0.8378 both=0.8313
+rho=0.02 delta=0.02 paired=0.0460 both=0.0445
