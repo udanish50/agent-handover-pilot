@@ -2,9 +2,9 @@
 
 **Does a correction still work when the next agent sees a different set of notes?** With the updated plan and an old summary in view, Qwen3-4B answered all 560 role and order variants correctly. Removing the plan introduced 133 errors, even though the user's correction stayed visible. Gemma 3 4B IT was sensitive to answer order, including when both notes were current.
 
-[Human study design and simulations](checks/README.md) · [Original protocol](docs/protocol.md) · [Exploratory follow-up](docs/views.md) · [70 case IDs](cases.csv) · [Result tables](results/) · [Data dictionary](docs/data-dictionary.md) · [Sources and terms](docs/sources.md)
+[Joint H3 simulation and study design](checks/README.md) · [Four-step timing probe](docs/timing.md) · [Original protocol](docs/protocol.md) · [Exploratory follow-up](docs/views.md) · [70 case IDs](cases.csv) · [Result tables](results/) · [Data dictionary](docs/data-dictionary.md) · [Sources and terms](docs/sources.md)
 
-These are **forced choices on adapted prompts**. The models never called tools. The experiments do not measure actual execution, persistent memory updates or official AuthMem-Bench performance. There are ten base histories with seven transitions each. The thousands of choices are repeated variants of those histories.
+The original diagnostics are **forced choices on adapted prompts**. In those diagnostics the models never called tools. The separate timing probe uses an in-memory simulator. The experiments do not measure actual execution, persistent memory updates or official AuthMem-Bench performance. There are ten base histories with seven transitions each. The thousands of choices are repeated variants of those histories.
 
 ## What changed when a user withdrew permission?
 

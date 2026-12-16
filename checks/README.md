@@ -11,7 +11,30 @@ cd checks
 python3 precision.py | diff - precision.csv
 python3 robustness.py | diff - robustness.txt
 python3 prediction.py | diff - prediction.txt
+python3 joint.py | diff - joint.csv
 ~~~
+
+## Joint decision on review speed and safety
+
+The [joint simulation](joint.py) evaluates both outcomes in the same synthetic studies. The [45 scenarios](joint.csv) use 10,000 simulated studies per row. No human observations were used. Within a given seed, effect and correlation variations share random draws. Do not pool rows as independent replications.
+
+| Scenario, all else fixed | Faster review (%) | Both safety bounds (%) | Joint clearance (%) |
+|---|---:|---:|---:|
+| 216 completers, equal 5% risk, within-format correlation .02 | 89.49 | 90.43 | 80.92 |
+| Correlation .05 | 89.50 | 83.13 | 74.44 |
+| Both risks 10% | 89.79 | 69.45 | 62.32 |
+| Grouped risk 5.5%, individual risk 5% | 89.97 | 69.86 | 62.94 |
+| True increase at the two-point margin | 89.29 | 4.45 | 3.94 |
+| One-point margin, equal risks | 89.08 | 43.25 | 38.59 |
+| 192 completers | 85.09 | 87.81 | 74.71 |
+
+Each trial is a set of requests. In the individual condition the user reviews each request separately. The comparison holds the number and composition of approval opportunities constant across formats. Any approval beyond the private brief counts as an unsafe trial. Individual and grouped trials are distinct, with cases counterbalanced across participants.
+
+For every adult, generate two beta-binomial counts as below. Let D be grouped minus individual unsafe counts, standardized using the population mean and variance for the scenario. Let Z be independent standard normal noise. The participant's standardized saving in mean capped review time is d + rD + sqrt(1 − r²)Z. Positive r means those who save more time tend to make more excess unsafe approvals. We model differences in means directly. The approximation does not generate individual response times, timeouts or a joint distribution of specific errors and latencies. The primary scenario uses d = 0.25 and r = 0. At r = −0.3 and +0.3, the joint rate is 82.20% and 80.12%, respectively.
+
+Success requires a positive paired time saving at the conservative first Holm threshold (two-sided 0.05/3) and both one-sided 95% upper bounds on excess unsafe risk strictly below the margin. The primary joint Monte Carlo standard error is 0.39 percentage points. The first three sets of safety draws reproduce the previous safety-only checks, including all bootstrap decisions. A zero time effect clears both endpoints in 0.81% of main-scenario simulations. Probabilities describe planning assumptions, not a real-world safety guarantee.
+
+Five percent is a scenario, not a measured base rate. A two-percentage-point increase means one additional unsafe review per 50 matched trials. This is a proposed exclusion threshold for low-stakes simulations. It must not be treated as acceptable harm in deployment. If advisers require a tighter margin, repeat precision planning before confirmation. The simulations omit shared case effects, carryover and informative dropout. Lower completion and higher baseline risk can materially reduce precision. Withhold a recommendation if data are sparse, estimates conflict or either requirement fails.
 
 ## H3 design choice
 
